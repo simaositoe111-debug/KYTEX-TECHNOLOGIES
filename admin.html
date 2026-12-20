@@ -19,6 +19,18 @@
 <header class="top"><div><div class="brand">KYTEX <span>TECHNOLOGIES</span></div><div class="muted">Painel de administração</div></div><a href="./">Voltar ao site</a></header>
 <section id="login" class="panel"><h1>Entrar</h1><p class="muted">Apenas contas autorizadas como administradoras podem aceder.</p>
 <form id="loginForm"><label for="email">Email</label><input id="email" type="email" autocomplete="username" required><label for="password">Palavra-passe</label><input id="password" type="password" autocomplete="current-password" required><button type="submit">Entrar no painel</button></form><div id="loginStatus" class="status hidden" role="status"></div></section>
+<section id="passwordRecovery" class="panel hidden">
+<h1>Definir nova palavra-passe</h1>
+<p class="muted">O link de recuperação foi validado. Cria uma nova palavra-passe para a tua conta de administrador.</p>
+<form id="passwordRecoveryForm">
+<label for="newPassword">Nova palavra-passe</label>
+<input id="newPassword" type="password" autocomplete="new-password" minlength="8" required>
+<label for="confirmPassword">Confirmar nova palavra-passe</label>
+<input id="confirmPassword" type="password" autocomplete="new-password" minlength="8" required>
+<button type="submit">Guardar nova palavra-passe</button>
+</form>
+<div id="recoveryStatus" class="status hidden" role="status"></div>
+</section>
 <section id="dashboard" class="hidden">
 <div class="top"><div><h1>Painel KYTEX</h1><p id="userEmail" class="muted"></p></div><button id="logout" class="secondary">Terminar sessão</button></div>
 <div class="warning">Área restrita da KYTEX. As permissões do banco de dados continuam a ser aplicadas pelo Supabase.</div>
@@ -60,6 +72,33 @@ async function init(){
  status('loginStatus','A preparar a ligação segura ao Supabase...');
  try{
   supabase=createClient(url,key);
+  supabase.auth.onAuthStateChange((event, session)=>{
+   if(event==='PASSWORD_RECOVERY'){
+    $('login').classList.add('hidden');
+    $('dashboard').classList.add('hidden');
+    $('passwordRecovery').classList.remove('hidden');
+    $('newPassword').focus();
+   }
+  });
+  $('passwordRecoveryForm').addEventListener('submit',async e=>{
+   e.preventDefault();
+   const password=$('newPassword').value;
+   const confirmation=$('confirmPassword').value;
+   if(password.length<8){status('recoveryStatus','A palavra-passe deve ter pelo menos 8 caracteres.');return}
+   if(password!==confirmation){status('recoveryStatus','As palavras-passe não coincidem.');return}
+   const btn=$('passwordRecoveryForm').querySelector('button[type="submit"]');
+   btn.disabled=true;btn.textContent='A guardar...';
+   try{
+    const result=await supabase.auth.updateUser({password});
+    if(result.error)throw result.error;
+    await supabase.auth.signOut();
+    $('passwordRecoveryForm').reset();
+    $('passwordRecovery').classList.add('hidden');
+    $('login').classList.remove('hidden');
+    status('loginStatus','Palavra-passe actualizada. Já podes entrar com a nova palavra-passe.');
+   }catch(err){status('recoveryStatus','Não foi possível actualizar: '+(err.message||'Erro desconhecido'))}
+   finally{btn.disabled=false;btn.textContent='Guardar nova palavra-passe'}
+  });
   status('loginStatus','Ligação preparada. Já podes entrar.');
   await checkSession();
  }catch(e){
