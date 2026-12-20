@@ -39,11 +39,45 @@
 <div id="dashStatus" class="status hidden" role="status"></div>
 </section>
 </main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const $=id=>document.getElementById(id);let supabase=null;
 function status(id,msg){$(id).textContent=msg;$(id).classList.remove('hidden')}
-function init(){const url='https://iastqqrvokunvfoduvfl.supabase.co',key='sb_publishable_khP-NAwVpLowJmTDkvLeFw_2NVPZPNl';$('login').classList.remove('hidden');if(!window.supabase){status('loginStatus','A biblioteca de ligação não carregou. Verifica a internet ou tenta abrir noutro navegador.');return}try{supabase=window.supabase.createClient(url,key);checkSession().catch(e=>status('loginStatus','Erro ao verificar sessão: '+e.message))}catch(e){status('loginStatus','Erro ao iniciar o painel: '+e.message)}}
+async function loadSupabaseLibrary(){
+ if(window.supabase&&typeof window.supabase.createClient==='function')return;
+ const sources=[
+  'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2',
+  'https://unpkg.com/@supabase/supabase-js@2'
+ ];
+ let lastError='Não foi possível carregar a biblioteca do Supabase.';
+ for(const src of sources){
+  try{
+   await new Promise((resolve,reject)=>{
+    const script=document.createElement('script');
+    const timer=setTimeout(()=>{script.remove();reject(new Error('Tempo esgotado ao carregar '+src))},12000);
+    script.src=src;script.async=true;
+    script.onload=()=>{clearTimeout(timer);resolve()};
+    script.onerror=()=>{clearTimeout(timer);script.remove();reject(new Error('Falha ao carregar '+src))};
+    document.head.appendChild(script);
+   });
+   if(window.supabase&&typeof window.supabase.createClient==='function')return;
+   lastError='A biblioteca foi transferida, mas não disponibilizou createClient.';
+  }catch(e){lastError=e.message}
+ }
+ throw new Error(lastError+' Verifica a ligação à internet ou as proteções do Firefox.');
+}
+async function init(){
+ const url='https://iastqqrvokunvfoduvfl.supabase.co',key='sb_publishable_khP-NAwVpLowJmTDkvLeFw_2NVPZPNl';
+ $('login').classList.remove('hidden');
+ status('loginStatus','A preparar a ligação segura...');
+ try{
+  await loadSupabaseLibrary();
+  supabase=window.supabase.createClient(url,key);
+  status('loginStatus','Ligação preparada. Já podes entrar.');
+  await checkSession();
+ }catch(e){
+  status('loginStatus','Não foi possível iniciar o painel: '+(e.message||'Erro desconhecido'));
+ }
+}
 async function checkSession(){const r=await supabase.auth.getSession();if(r.data.session)await showDashboard(r.data.session)}
 async function showDashboard(session){const p=await supabase.from('profiles').select('role').eq('id',session.user.id).maybeSingle();if(p.error||!p.data||p.data.role!=='admin'){await supabase.auth.signOut();$('login').classList.remove('hidden');status('loginStatus','Esta conta não está autorizada como administradora.');return}$('login').classList.add('hidden');$('dashboard').classList.remove('hidden');$('userEmail').textContent=session.user.email||'Administrador';await loadAll()}
 $('loginForm').addEventListener('submit',async e=>{e.preventDefault();const btn=$('loginForm').querySelector('button[type="submit"]');if(!supabase){status('loginStatus','A ligação ao Supabase ainda não está disponível.');return}btn.disabled=true;btn.textContent='A entrar...';status('loginStatus','A validar a conta...');try{const r=await supabase.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(r.error)throw r.error;if(!r.data.session)throw new Error('A sessão não foi criada.');await showDashboard(r.data.session)}catch(err){$('login').classList.remove('hidden');$('dashboard').classList.add('hidden');status('loginStatus','Erro ao entrar: '+(err.message||'Falha inesperada.'));}finally{btn.disabled=false;btn.textContent='Entrar no painel'}});
