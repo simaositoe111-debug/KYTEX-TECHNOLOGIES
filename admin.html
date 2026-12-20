@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#080d18">
+<title>Administração | KYTEX TECHNOLOGIES</title>
+<style>
+:root{color-scheme:dark;--bg:#070b13;--panel:#101827;--line:#24364d;--blue:#28a8ff;--cyan:#64d8ff;--text:#edf5ff;--muted:#9aabc0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#102744,transparent 38%),var(--bg);color:var(--text);font:16px/1.5 system-ui,Segoe UI,Arial}a{color:var(--cyan)}.wrap{width:min(100% - 32px,1000px);margin:40px auto}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.brand{font-weight:900;letter-spacing:2px}.brand span{color:var(--blue)}.panel,.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;margin-top:18px}.muted{color:var(--muted)}label{display:block;margin:12px 0 6px;color:#c8d8eb}input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;background:#0b1422;color:var(--text);font:inherit}button,.btn{border:0;border-radius:8px;padding:11px 16px;background:linear-gradient(120deg,#1688ed,#35c5f5);color:#06111d;font-weight:800;cursor:pointer;margin:10px 8px 0 0}button.secondary{background:#17263a;color:var(--text);border:1px solid var(--line)}button.danger{background:#5b2430;color:white}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.hidden{display:none!important}.status{padding:12px;border-radius:8px;background:#102039;margin-top:12px;white-space:pre-wrap}.item{border-top:1px solid var(--line);padding:12px 0}.item h3{margin:0}.item small{color:var(--muted)}header{border-bottom:1px solid var(--line);padding-bottom:16px}h1{margin-bottom:4px}h2{margin-top:0}.warning{border-left:3px solid #e8ae48;padding:12px;background:#2a2417;border-radius:0 8px 8px 0;color:#f5dfb6}
+</style>
+</head>
+<body><main class="wrap">
+<header class="top"><div><div class="brand">KYTEX <span>TECHNOLOGIES</span></div><div class="muted">Painel de administração</div></div><a href="./">Voltar ao site</a></header>
+<section id="setup" class="panel">
+<h1>Configuração inicial</h1>
+<p class="muted">Liga este painel ao teu projecto Supabase. O endereço e a chave pública (anon/publishable) podem ficar no site; nunca coloques aqui a chave <b>service_role</b>.</p>
+<label for="projectUrl">Project URL do Supabase</label><input id="projectUrl" type="url" placeholder="https://xxxxxxxx.supabase.co">
+<label for="anonKey">Publishable key / anon key</label><input id="anonKey" type="text" placeholder="sb_publishable_... ou chave anon">
+<button id="saveConfig">Guardar configuração neste navegador</button>
+<p class="muted">A configuração fica guardada apenas neste navegador. Para disponibilizar o painel noutros dispositivos, a ligação terá de ser configurada no código do site.</p>
+</section>
+<section id="login" class="panel hidden"><h1>Entrar</h1><p class="muted">Apenas contas autorizadas como administradoras podem aceder.</p>
+<form id="loginForm"><label for="email">Email</label><input id="email" type="email" autocomplete="username" required><label for="password">Palavra-passe</label><input id="password" type="password" autocomplete="current-password" required><button type="submit">Entrar no painel</button></form><div id="loginStatus" class="status hidden" role="status"></div></section>
+<section id="dashboard" class="hidden">
+<div class="top"><div><h1>Painel KYTEX</h1><p id="userEmail" class="muted"></p></div><button id="logout" class="secondary">Terminar sessão</button></div>
+<div class="warning">Atenção: o painel só fica protegido quando configurares o Supabase e adicionares a tua conta à lista de administradores. As políticas de segurança do banco de dados são obrigatórias.</div>
+<div class="grid">
+<section class="card"><h2>Publicar aplicação</h2><form id="appForm">
+<label for="appName">Nome da aplicação</label><input id="appName" required maxlength="80">
+<label for="appDesc">Descrição</label><textarea id="appDesc" rows="3" required maxlength="500"></textarea>
+<label for="appType">Tipo</label><select id="appType"><option value="free">Gratuita</option><option value="premium">Premium</option></select>
+<label for="appPrice">Preço (texto, ex.: 100 MT)</label><input id="appPrice" placeholder="Grátis">
+<label for="appFile">Ficheiro APK</label><input id="appFile" type="file" accept=".apk,application/vnd.android.package-archive" required>
+<button type="submit">Publicar aplicação</button></form></section>
+<section class="card"><h2>Publicar novidade</h2><form id="newsForm">
+<label for="newsTitle">Título</label><input id="newsTitle" required maxlength="120">
+<label for="newsBody">Texto</label><textarea id="newsBody" rows="5" required maxlength="2000"></textarea>
+<button type="submit">Publicar novidade</button></form></section></div>
+<section class="panel"><h2>Aplicações publicadas</h2><div id="appsList" class="muted">A carregar...</div></section>
+<section class="panel"><h2>Novidades publicadas</h2><div id="newsList" class="muted">A carregar...</div></section>
+<div id="dashStatus" class="status hidden" role="status"></div>
+</section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const $=id=>document.getElementById(id);let supabase=null;
+function status(id,msg){$(id).textContent=msg;$(id).classList.remove('hidden')}
+function init(){
+ const url=localStorage.getItem('kytex_supabase_url')||'',key=localStorage.getItem('kytex_supabase_key')||'';
+ $('projectUrl').value=url;$('anonKey').value=key;
+ if(url&&key&&window.supabase){supabase=window.supabase.createClient(url,key);$('setup').classList.add('hidden');$('login').classList.remove('hidden');checkSession()}
+}
+$('saveConfig').addEventListener('click',()=>{const u=$('projectUrl').value.trim(),k=$('anonKey').value.trim();if(!u.startsWith('https://')||!k){alert('Introduz o Project URL e a chave pública.');return}localStorage.setItem('kytex_supabase_url',u);localStorage.setItem('kytex_supabase_key',k);location.reload()});
+async function checkSession(){const {data:{session}}=await supabase.auth.getSession();if(session)await showDashboard(session)}
+async function showDashboard(session){
+ const role=session.user.app_metadata?.role;
+ if(role!=='admin'){await supabase.auth.signOut();$('login').classList.remove('hidden');status('loginStatus','Esta conta ainda não está autorizada como administradora.');return}
+ $('login').classList.add('hidden');$('dashboard').classList.remove('hidden');$('userEmail').textContent=session.user.email||'Conta administradora';await loadAll()
+}
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();const {data,error}=await supabase.auth.signInWithPassword({email:$('email').value,password:$('password').value});if(error){status('loginStatus','Não foi possível entrar: '+error.message);return}await showDashboard(data.session)});
+$('logout').addEventListener('click',async()=>{await supabase.auth.signOut();location.reload()});
+async function loadAll(){await loadApps();await loadNews()}
+async function loadApps(){const {data,error}=await supabase.from('apps').select('*').order('created_at',{ascending:false});if(error){$('appsList').textContent=error.message;return}$('appsList').innerHTML='';if(!data.length){$('appsList').textContent='Ainda não há aplicações.';return}data.forEach(a=>{const d=document.createElement('div');d.className='item';const h=document.createElement('h3');h.textContent=a.name;const p=document.createElement('p');p.textContent=a.description+' • '+(a.app_type==='free'?'Gratuita':'Premium')+(a.price?' • '+a.price:'');const link=document.createElement('a');link.href=a.file_url;link.textContent='Abrir APK';link.target='_blank';link.rel='noopener';const del=document.createElement('button');del.className='danger';del.textContent='Apagar';del.onclick=async()=>{if(!confirm('Apagar esta aplicação?'))return;const {error}=await supabase.from('apps').delete().eq('id',a.id);if(error)status('dashStatus',error.message);else await loadApps()};d.append(h,p,link,del);$('appsList').append(d)})}
+async function loadNews(){const {data,error}=await supabase.from('news').select('*').order('created_at',{ascending:false});if(error){$('newsList').textContent=error.message;return}$('newsList').innerHTML='';if(!data.length){$('newsList').textContent='Ainda não há novidades.';return}data.forEach(n=>{const d=document.createElement('div');d.className='item';const h=document.createElement('h3');h.textContent=n.title;const p=document.createElement('p');p.textContent=n.body;const del=document.createElement('button');del.className='danger';del.textContent='Apagar';del.onclick=async()=>{if(!confirm('Apagar esta novidade?'))return;const {error}=await supabase.from('news').delete().eq('id',n.id);if(error)status('dashStatus',error.message);else await loadNews()};d.append(h,p,del);$('newsList').append(d)})}
+$('appForm').addEventListener('submit',async e=>{e.preventDefault();const f=$('appFile').files[0];if(!f||!f.name.toLowerCase().endsWith('.apk')){status('dashStatus','Escolhe um ficheiro .apk válido.');return}status('dashStatus','A enviar APK...');const safe=f.name.replace(/[^a-zA-Z0-9._-]/g,'_'),path=Date.now()+'-'+safe;const up=await supabase.storage.from('apks').upload(path,f,{contentType:'application/vnd.android.package-archive',upsert:false});if(up.error){status('dashStatus','Erro no upload: '+up.error.message);return}const {data:pub}=supabase.storage.from('apks').getPublicUrl(path);const ins=await supabase.from('apps').insert({name:$('appName').value.trim(),description:$('appDesc').value.trim(),app_type:$('appType').value,price:$('appPrice').value.trim()||null,file_url:pub.publicUrl,storage_path:path});if(ins.error){status('dashStatus','O ficheiro foi enviado, mas não foi registado: '+ins.error.message);return}$('appForm').reset();status('dashStatus','Aplicação publicada na base de dados.');await loadApps()});
+$('newsForm').addEventListener('submit',async e=>{e.preventDefault();const {error}=await supabase.from('news').insert({title:$('newsTitle').value.trim(),body:$('newsBody').value.trim()});if(error){status('dashStatus','Erro: '+error.message);return}$('newsForm').reset();status('dashStatus','Novidade publicada.');await loadNews()});
+init();
+</script></body></html>
