@@ -12,7 +12,7 @@
 </head>
 <body><main class="wrap">
 <header class="top"><div><div class="brand">KYTEX <span>TECHNOLOGIES</span></div><div class="muted">Painel de administração</div></div><a href="./">Voltar ao site</a></header>
-<section id="login" class="panel hidden"><h1>Entrar</h1><p class="muted">Apenas contas autorizadas como administradoras podem aceder.</p>
+<section id="login" class="panel"><h1>Entrar</h1><p class="muted">Apenas contas autorizadas como administradoras podem aceder.</p>
 <form id="loginForm"><label for="email">Email</label><input id="email" type="email" autocomplete="username" required><label for="password">Palavra-passe</label><input id="password" type="password" autocomplete="current-password" required><button type="submit">Entrar no painel</button></form><div id="loginStatus" class="status hidden" role="status"></div></section>
 <section id="dashboard" class="hidden">
 <div class="top"><div><h1>Painel KYTEX</h1><p id="userEmail" class="muted"></p></div><button id="logout" class="secondary">Terminar sessão</button></div>
@@ -38,7 +38,7 @@
 <script>
 const $=id=>document.getElementById(id);let supabase=null;
 function status(id,msg){$(id).textContent=msg;$(id).classList.remove('hidden')}
-function init(){const url='https://iastqqrvokunvfoduvfl.supabase.co',key='sb_publishable_khP-NAwVpLowJmTDkvLeFw_2NVPZPNl';if(!window.supabase){status('loginStatus','Não foi possível carregar a ligação. Actualiza a página e tenta novamente.');return}supabase=window.supabase.createClient(url,key);$('login').classList.remove('hidden');checkSession()}
+function init(){const url='https://iastqqrvokunvfoduvfl.supabase.co',key='sb_publishable_khP-NAwVpLowJmTDkvLeFw_2NVPZPNl';$('login').classList.remove('hidden');if(!window.supabase){status('loginStatus','A biblioteca de ligação não carregou. Verifica a internet ou tenta abrir noutro navegador.');return}try{supabase=window.supabase.createClient(url,key);checkSession().catch(e=>status('loginStatus','Erro ao verificar sessão: '+e.message))}catch(e){status('loginStatus','Erro ao iniciar o painel: '+e.message)}}
 async function checkSession(){const r=await supabase.auth.getSession();if(r.data.session)await showDashboard(r.data.session)}
 async function showDashboard(session){const p=await supabase.from('profiles').select('role').eq('id',session.user.id).maybeSingle();if(p.error||!p.data||p.data.role!=='admin'){await supabase.auth.signOut();$('login').classList.remove('hidden');status('loginStatus','Esta conta não está autorizada como administradora.');return}$('login').classList.add('hidden');$('dashboard').classList.remove('hidden');$('userEmail').textContent=session.user.email||'Administrador';await loadAll()}
 $('loginForm').addEventListener('submit',async e=>{e.preventDefault();const r=await supabase.auth.signInWithPassword({email:$('email').value,password:$('password').value});if(r.error){status('loginStatus','Não foi possível entrar. Verifica os dados.');return}await showDashboard(r.data.session)});
