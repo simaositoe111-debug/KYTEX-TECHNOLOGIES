@@ -9,15 +9,15 @@
 :root{color-scheme:dark;--bg:#070b13;--panel:#101827;--line:#24364d;--blue:#28a8ff;--cyan:#64d8ff;--text:#edf5ff;--muted:#9aabc0}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#102744,transparent 38%),var(--bg);color:var(--text);font:16px/1.5 system-ui,Segoe UI,Arial}a{color:var(--cyan)}.wrap{width:min(100% - 32px,1000px);margin:40px auto}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.brand{font-weight:900;letter-spacing:2px}.brand span{color:var(--blue)}.panel,.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;margin-top:18px}.muted{color:var(--muted)}label{display:block;margin:12px 0 6px;color:#c8d8eb}input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;background:#0b1422;color:var(--text);font:inherit}button,.btn{border:0;border-radius:8px;padding:11px 16px;background:linear-gradient(120deg,#1688ed,#35c5f5);color:#06111d;font-weight:800;cursor:pointer;margin:10px 8px 0 0}button.secondary{background:#17263a;color:var(--text);border:1px solid var(--line)}button.danger{background:#5b2430;color:white}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.hidden{display:none!important}.status{padding:12px;border-radius:8px;background:#102039;margin-top:12px;white-space:pre-wrap}.item{border-top:1px solid var(--line);padding:12px 0}.item h3{margin:0}.item small{color:var(--muted)}header{border-bottom:1px solid var(--line);padding-bottom:16px}h1{margin-bottom:4px}h2{margin-top:0}.warning{border-left:3px solid #e8ae48;padding:12px;background:#2a2417;border-radius:0 8px 8px 0;color:#f5dfb6}
 /* Garante que o formulário inicial não desapareça por causa de estilos externos ou cache. */
-#login{display:block!important;visibility:visible!important;opacity:1!important;position:relative;z-index:5;min-height:240px}
-#login form{display:block!important;visibility:visible!important}
-#login input{display:block!important;visibility:visible!important;min-height:44px}
-#login button{display:inline-block!important;visibility:visible!important}
+#login:not(.hidden){display:block;visibility:visible;opacity:1;position:relative;z-index:5;min-height:240px}
+#login form{display:block;visibility:visible}
+#login input{display:block;visibility:visible;min-height:44px}
+#login button{display:inline-block;visibility:visible}
 </style>
 </head>
 <body><main class="wrap">
 <header class="top"><div><div class="brand">KYTEX <span>TECHNOLOGIES</span></div><div class="muted">Painel de administração</div></div><a href="./">Voltar ao site</a></header>
-<section id="login" class="panel" style="display:block!important;visibility:visible!important"><h1>Entrar</h1><p class="muted">Apenas contas autorizadas como administradoras podem aceder.</p>
+<section id="login" class="panel"><h1>Entrar</h1><p class="muted">Apenas contas autorizadas como administradoras podem aceder.</p>
 <form id="loginForm"><label for="email">Email</label><input id="email" type="email" autocomplete="username" required><label for="password">Palavra-passe</label><input id="password" type="password" autocomplete="current-password" required><button type="submit">Entrar no painel</button></form><div id="loginStatus" class="status hidden" role="status"></div></section>
 <section id="dashboard" class="hidden">
 <div class="top"><div><h1>Painel KYTEX</h1><p id="userEmail" class="muted"></p></div><button id="logout" class="secondary">Terminar sessão</button></div>
