@@ -18,6 +18,7 @@
 <label for="projectUrl">Project URL do Supabase</label><input id="projectUrl" type="url" placeholder="https://xxxxxxxx.supabase.co">
 <label for="anonKey">Publishable key / anon key</label><input id="anonKey" type="text" placeholder="sb_publishable_... ou chave anon">
 <button id="saveConfig">Guardar configuração neste navegador</button>
+<div id="configStatus" class="status hidden" role="status"></div>
 <p class="muted">A configuração fica guardada apenas neste navegador. Para disponibilizar o painel noutros dispositivos, a ligação terá de ser configurada no código do site.</p>
 </section>
 <section id="login" class="panel hidden"><h1>Entrar</h1><p class="muted">Apenas contas autorizadas como administradoras podem aceder.</p>
@@ -47,7 +48,7 @@
 const $=id=>document.getElementById(id);let supabase=null;
 function status(id,msg){$(id).textContent=msg;$(id).classList.remove('hidden')}
 function init(){const url=localStorage.getItem('kytex_supabase_url')||'https://iastqqrvokunvfoduvfl.supabase.co',key=localStorage.getItem('kytex_supabase_key')||'sb_publishable_khP-NAwVpLowJmTDkvLeFw_2NVPZPNl';$('projectUrl').value=url;$('anonKey').value=key;if(url&&key&&window.supabase){supabase=window.supabase.createClient(url,key);$('setup').classList.add('hidden');$('login').classList.remove('hidden');checkSession()}}
-$('saveConfig').addEventListener('click',()=>{const u=$('projectUrl').value.trim(),k=$('anonKey').value.trim();if(!u.startsWith('https://')||!k){alert('Introduz o Project URL e a chave pública.');return}localStorage.setItem('kytex_supabase_url',u);localStorage.setItem('kytex_supabase_key',k);location.reload()});
+$('saveConfig').addEventListener('click',async()=>{const u=$('projectUrl').value.trim(),k=$('anonKey').value.trim();if(!u.startsWith('https://')||!k){status('configStatus','Introduz um Project URL válido e a chave pública.');return}if(!window.supabase){status('configStatus','A biblioteca do Supabase não carregou. Actualiza a página e tenta novamente.');return}try{localStorage.setItem('kytex_supabase_url',u);localStorage.setItem('kytex_supabase_key',k);supabase=window.supabase.createClient(u,k);$('setup').classList.add('hidden');$('login').classList.remove('hidden');status('loginStatus','Configuração guardada neste navegador. Já podes entrar.');}catch(err){status('configStatus','Não foi possível guardar: '+err.message)}});
 async function checkSession(){const r=await supabase.auth.getSession();if(r.data.session)await showDashboard(r.data.session)}
 async function showDashboard(session){const p=await supabase.from('profiles').select('role').eq('id',session.user.id).maybeSingle();if(p.error||!p.data||p.data.role!=='admin'){await supabase.auth.signOut();$('login').classList.remove('hidden');status('loginStatus','Esta conta não está autorizada como administradora.');return}$('login').classList.add('hidden');$('dashboard').classList.remove('hidden');$('userEmail').textContent=session.user.email||'Administrador';await loadAll()}
 $('loginForm').addEventListener('submit',async e=>{e.preventDefault();const r=await supabase.auth.signInWithPassword({email:$('email').value,password:$('password').value});if(r.error){status('loginStatus','Não foi possível entrar. Verifica os dados.');return}await showDashboard(r.data.session)});
