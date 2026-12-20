@@ -39,39 +39,16 @@
 <div id="dashStatus" class="status hidden" role="status"></div>
 </section>
 </main>
-<script>
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 const $=id=>document.getElementById(id);let supabase=null;
 function status(id,msg){$(id).textContent=msg;$(id).classList.remove('hidden')}
-async function loadSupabaseLibrary(){
- if(window.supabase&&typeof window.supabase.createClient==='function')return;
- const sources=[
-  'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2',
-  'https://unpkg.com/@supabase/supabase-js@2'
- ];
- let lastError='Não foi possível carregar a biblioteca do Supabase.';
- for(const src of sources){
-  try{
-   await new Promise((resolve,reject)=>{
-    const script=document.createElement('script');
-    const timer=setTimeout(()=>{script.remove();reject(new Error('Tempo esgotado ao carregar '+src))},12000);
-    script.src=src;script.async=true;
-    script.onload=()=>{clearTimeout(timer);resolve()};
-    script.onerror=()=>{clearTimeout(timer);script.remove();reject(new Error('Falha ao carregar '+src))};
-    document.head.appendChild(script);
-   });
-   if(window.supabase&&typeof window.supabase.createClient==='function')return;
-   lastError='A biblioteca foi transferida, mas não disponibilizou createClient.';
-  }catch(e){lastError=e.message}
- }
- throw new Error(lastError+' Verifica a ligação à internet ou as proteções do Firefox.');
-}
 async function init(){
  const url='https://iastqqrvokunvfoduvfl.supabase.co',key='sb_publishable_khP-NAwVpLowJmTDkvLeFw_2NVPZPNl';
  $('login').classList.remove('hidden');
- status('loginStatus','A preparar a ligação segura...');
+ status('loginStatus','A preparar a ligação segura ao Supabase...');
  try{
-  await loadSupabaseLibrary();
-  supabase=window.supabase.createClient(url,key);
+  supabase=createClient(url,key);
   status('loginStatus','Ligação preparada. Já podes entrar.');
   await checkSession();
  }catch(e){
