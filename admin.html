@@ -26,8 +26,6 @@
  <div class="card"><small class="muted">Aplicações registadas</small><h2 id="appCount">—</h2></div>
  <div class="card"><small class="muted">Novidades publicadas</small><h2 id="newsCount">—</h2></div>
  <div class="card"><small class="muted">Visitas ao site</small><h2 id="visitCount">—</h2></div>
- <div class="card"><small class="muted">Visitantes únicos</small><h2 id="uniqueVisitorCount">—</h2></div>
- <div class="card"><small class="muted">Visitas hoje</small><h2 id="todayVisitCount">—</h2></div>
  <div class="card"><small class="muted">Estado da ligação</small><h2 style="color:#64d8ff">Online</h2></div>
 </div>
 <nav class="top" style="justify-content:flex-start;margin:18px 0">
@@ -47,7 +45,6 @@
 <label for="newsTitle">Título</label><input id="newsTitle" required maxlength="120">
 <label for="newsBody">Texto</label><textarea id="newsBody" rows="5" required maxlength="2000"></textarea>
 <button type="submit">Publicar novidade</button></form></section></div>
-<section id="visitorStats" class="panel"><h2>Estatísticas de visitantes</h2><p class="muted">Contagem de visitas por navegador. O mesmo navegador é contado uma vez por dia; não recolhemos nomes, emails nem endereços IP.</p><button id="refreshVisits" class="secondary" type="button">Actualizar estatísticas</button><div id="visitsStatus" class="muted" aria-live="polite"></div></section>
 <section id="manageApps" class="panel"><h2>Gestão de aplicações</h2><input id="appSearch" type="search" placeholder="Pesquisar aplicação..."><div id="appsList" class="muted">A carregar...</div></section>
 <section id="manageNews" class="panel"><h2>Gestão de novidades</h2><input id="newsSearch" type="search" placeholder="Pesquisar novidade..."><div id="newsList" class="muted">A carregar...</div></section>
 <div id="dashStatus" class="status hidden" role="status"></div>
@@ -75,23 +72,10 @@ $('loginForm').addEventListener('submit',async e=>{e.preventDefault();const btn=
 $('logout').addEventListener('click',async()=>{await supabase.auth.signOut();location.reload()});
 async function loadAll(){await loadApps();await loadNews();await loadVisits()}
 async function loadVisits(){
- $('visitsStatus').textContent='A carregar estatísticas...';
- const today=new Date().toISOString().slice(0,10);
- const [total,todayResult,visitors]=await Promise.all([
-  supabase.from('site_visits').select('id',{count:'exact',head:true}),
-  supabase.from('site_visits').select('id',{count:'exact',head:true}).eq('visit_day',today),
-  supabase.from('site_visits').select('visitor_id').limit(10000)
- ]);
- if(total.error||todayResult.error||visitors.error){
-  $('visitsStatus').textContent='Não foi possível carregar as visitas: '+(total.error||todayResult.error||visitors.error).message;
-  return;
- }
+ const total=await supabase.from('site_visits').select('id',{count:'exact',head:true});
+ if(total.error){$('visitCount').textContent='—';return}
  $('visitCount').textContent=String(total.count??0);
- $('todayVisitCount').textContent=String(todayResult.count??0);
- $('uniqueVisitorCount').textContent=String(new Set((visitors.data||[]).map(v=>v.visitor_id)).size);
- $('visitsStatus').textContent='Estatísticas actualizadas.';
 }
-$('refreshVisits').addEventListener('click',loadVisits);
 function el(tag,value){const x=document.createElement(tag);x.textContent=value||'';return x}
 function filePath(url){try{const p=new URL(url).pathname,mark='/storage/v1/object/public/apks/';const i=p.indexOf(mark);return i<0?null:decodeURIComponent(p.slice(i+mark.length))}catch(e){return null}}
 async function loadApps(){const r=await supabase.from('products').select('id,name,description,version,price,file_url').order('created_at',{ascending:false});if(r.error){$('appsList').textContent=r.error.message;return}const root=$('appsList');root.replaceChildren();if(!r.data.length){root.textContent='Ainda não há aplicações.';$('appCount').textContent='0';return}$('appCount').textContent=String(r.data.length);r.data.forEach(a=>{const d=el('div','');d.className='item';d.append(el('h3',a.name),el('p',(a.description||'')+' • '+(a.price||'Grátis')+(a.version?' • v'+a.version:'')));if(a.file_url){const link=el('a','Abrir APK');link.href=a.file_url;link.target='_blank';link.rel='noopener';d.append(link)}const edit=el('button','Editar');edit.className='secondary';edit.onclick=async()=>{const name=prompt('Nome da aplicação:',a.name);if(name===null)return;const description=prompt('Descrição:',a.description||'');if(description===null)return;const price=prompt('Preço:',a.price||'Grátis');if(price===null)return;const u=await supabase.from('products').update({name:name.trim(),description:description.trim(),price:price.trim()}).eq('id',a.id);if(u.error){status('dashStatus','Erro ao editar: '+u.error.message);return}status('dashStatus','Aplicação actualizada.');await loadApps()};d.append(edit);const b=el('button','Apagar');b.className='danger';b.onclick=async()=>{if(!confirm('Apagar esta aplicação?'))return;const x=await supabase.from('products').delete().eq('id',a.id);if(x.error){status('dashStatus',x.error.message);return}const path=filePath(a.file_url);if(path)await supabase.storage.from('apks').remove([path]);await loadApps()};d.append(b);root.append(d)})}
