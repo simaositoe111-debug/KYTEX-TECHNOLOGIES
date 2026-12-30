@@ -1,27 +1,67 @@
 <!doctype html>
 <html lang="pt">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="KYTEX TECHNOLOGIES — inovação, tecnologia, aplicações e projectos digitais.">
-<meta name="theme-color" content="#080d18">
-<title>KYTEX TECHNOLOGIES | Innovation Beyond Limits</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="KYTEX TECHNOLOGIES — inovação, aplicações e soluções digitais.">
+<meta name="theme-color" content="#070b16">
+<title>KYTEX TECHNOLOGIES — Innovation Beyond Limits</title>
 <style>
-:root{--bg:#070b13;--panel:#101827;--panel2:#0c1422;--blue:#28a8ff;--cyan:#64d8ff;--text:#edf5ff;--muted:#9aabc0;--line:#24364d}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 75% 0%,#102744 0,transparent 38%),var(--bg);color:var(--text);font:16px/1.6 system-ui,Segoe UI,Arial,sans-serif}a{color:var(--cyan);text-decoration:none}a:hover{color:white}header{position:sticky;top:0;z-index:5;background:#070b13eF;border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}.nav{max-width:1120px;margin:auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-weight:900;letter-spacing:2px;font-size:1.15rem;color:white}.brand b{color:var(--blue)}nav{display:flex;gap:17px;flex-wrap:wrap;font-size:.92rem}nav a{color:#c4d4e8}.wrap{max-width:1120px;margin:auto;padding:0 22px}.hero{padding:100px 0 86px;min-height:510px;display:grid;align-content:center}.eyebrow{color:var(--cyan);font-weight:700;letter-spacing:3px;text-transform:uppercase;font-size:.78rem}.hero h1{font-size:clamp(2.6rem,7vw,5.5rem);line-height:1.03;max-width:850px;margin:18px 0}.hero h1 span{color:var(--blue)}.hero p{color:var(--muted);max-width:650px;font-size:1.12rem}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}.btn{display:inline-block;padding:12px 19px;border-radius:9px;background:linear-gradient(120deg,#1688ed,#35c5f5);color:#06111d;font-weight:800;border:1px solid #5acbff}.btn.secondary{background:transparent;color:var(--text);border:1px solid var(--line)}section{padding:68px 0;border-top:1px solid #1a2a3d}.section-head{margin-bottom:28px}.section-head h2{font-size:2rem;margin:4px 0}.section-head p,.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}.card{background:linear-gradient(145deg,var(--panel),var(--panel2));border:1px solid var(--line);padding:22px;border-radius:15px}.card h3{margin:4px 0 8px}.tag{font-size:.72rem;color:var(--cyan);letter-spacing:1.3px;font-weight:800}.card p{color:var(--muted);margin-bottom:0}.filters{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.filters input,.filters select,textarea{background:#0b1422;border:1px solid var(--line);border-radius:8px;padding:11px;color:var(--text);font:inherit}.filters input{flex:1;min-width:190px}.notice{border-left:3px solid var(--blue);padding:12px 16px;background:#102039;border-radius:0 9px 9px 0;color:#c6d7ea}.pay{font-size:1.3rem;font-weight:800;letter-spacing:1px;color:white}.contact-form{display:grid;gap:12px;max-width:600px}.contact-form input,.contact-form textarea{width:100%}.contact-form button{cursor:pointer;font:inherit}footer{padding:30px 22px;border-top:1px solid var(--line);color:var(--muted);text-align:center}footer .links{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin:10px}
-@media(max-width:720px){.nav{align-items:flex-start;flex-direction:column}nav{gap:10px}.hero{padding:72px 0}.hero h1{font-size:3rem}}
-</style></head>
+:root{color-scheme:dark;--bg:#070b16;--surface:#0d1525;--surface2:#111e32;--line:rgba(145,180,220,.16);--blue:#299cff;--cyan:#68dcff;--text:#f1f7ff;--muted:#9aabc2;--max:1160px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 80% -10%,rgba(25,115,210,.2),transparent 38%),radial-gradient(ellipse at 0% 55%,rgba(20,90,155,.09),transparent 32%)}a{color:var(--cyan);text-decoration:none;transition:color .2s}a:hover{color:#fff}button,input,select,textarea{font:inherit}.container{width:min(var(--max),calc(100% - 44px));margin:auto}
+.site-header{position:sticky;top:0;z-index:20;background:rgba(7,11,22,.82);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}.nav-wrap{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:inline-flex;align-items:center;gap:10px;color:#fff;font-weight:900;letter-spacing:1.8px;font-size:1.05rem;white-space:nowrap}.brand-mark{width:36px;height:36px;display:grid;place-items:center;border-radius:11px;background:linear-gradient(135deg,#1688ed,#65ddff);color:#06101d;font-weight:1000;box-shadow:0 0 28px rgba(41,156,255,.25)}.brand small{display:block;color:var(--cyan);font-size:.58rem;letter-spacing:3px;line-height:1.2}nav{display:flex;align-items:center;gap:22px}nav a{color:#bdcce0;font-size:.88rem;font-weight:600}nav a:hover{color:#fff}.menu-toggle{display:none;border:1px solid var(--line);background:var(--surface);color:#fff;border-radius:10px;padding:9px 12px;cursor:pointer}
+.hero{position:relative;min-height:650px;display:grid;align-items:center;padding:90px 0 105px;isolation:isolate}.hero:after{content:"";position:absolute;z-index:-1;width:min(48vw,560px);aspect-ratio:1;right:0;top:50%;transform:translateY(-50%);border-radius:50%;background:radial-gradient(circle,rgba(34,143,255,.18),rgba(34,143,255,.04) 42%,transparent 70%);filter:blur(8px)}.hero-content{max-width:790px}.eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--cyan);font-size:.72rem;font-weight:800;letter-spacing:3px;text-transform:uppercase}.eyebrow:before{content:"";width:25px;height:1px;background:var(--cyan)}h1{font-size:clamp(3rem,8vw,6.6rem);line-height:.98;letter-spacing:-.065em;margin:24px 0 22px;font-weight:950}h1 span{background:linear-gradient(100deg,#299cff,#76e4ff 75%);background-clip:text;-webkit-background-clip:text;color:transparent}.hero-copy{max-width:650px;color:#a9bad0;font-size:clamp(1rem,2vw,1.18rem)}.hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:32px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 19px;border-radius:10px;border:1px solid transparent;background:linear-gradient(110deg,#1688ed,#5bcdf7);color:#06111e;font-weight:850;box-shadow:0 8px 30px rgba(25,137,230,.18);transition:transform .22s,box-shadow .22s,filter .22s;cursor:pointer}.btn:hover{color:#06111e;transform:translateY(-3px);box-shadow:0 12px 34px rgba(25,137,230,.3);filter:brightness(1.08)}.btn-outline{background:rgba(15,27,46,.6);border-color:var(--line);color:#eaf4ff;box-shadow:none}.btn-outline:hover{color:#fff;background:#14243b}.hero-meta{display:flex;gap:24px;flex-wrap:wrap;margin-top:48px;color:#8094ae;font-size:.78rem}.hero-meta strong{color:#dcecff}
+.section{padding:86px 0;border-top:1px solid var(--line)}.section-heading{max-width:680px;margin-bottom:32px}.section-heading h2{font-size:clamp(2rem,4vw,3rem);line-height:1.1;letter-spacing:-.04em;margin:13px 0}.section-heading p{color:var(--muted);margin:0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:17px}.card{position:relative;overflow:hidden;padding:25px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,rgba(17,30,50,.92),rgba(10,18,32,.96));transition:transform .25s,border-color .25s,box-shadow .25s}.card:before{content:"";position:absolute;inset:0 auto auto 0;width:100%;height:1px;background:linear-gradient(90deg,transparent,rgba(91,194,255,.5),transparent);opacity:.7}.card:hover{transform:translateY(-5px);border-color:rgba(75,174,255,.42);box-shadow:0 18px 45px rgba(0,0,0,.2)}.card h3{margin:7px 0 8px;font-size:1.15rem}.card p{margin:0;color:var(--muted)}.tag{color:var(--cyan);font-size:.68rem;letter-spacing:1.8px;font-weight:850}.icon-box{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;margin-bottom:18px;background:rgba(41,156,255,.12);border:1px solid rgba(87,183,255,.2);color:var(--cyan);font-weight:900;font-size:1.1rem}
+.filters{display:flex;gap:11px;flex-wrap:wrap;margin:22px 0}.filters input,.filters select,.contact-form input,.contact-form textarea{background:#0b1424;border:1px solid var(--line);border-radius:10px;padding:13px 14px;color:var(--text);outline:none;transition:border-color .2s,box-shadow .2s}.filters input:focus,.filters select:focus,.contact-form input:focus,.contact-form textarea:focus{border-color:rgba(72,174,255,.65);box-shadow:0 0 0 3px rgba(41,156,255,.1)}.filters input{flex:1;min-width:210px}.filters select{min-width:155px}.filters option{background:#0b1424}.notice{margin-top:22px;padding:14px 17px;border:1px solid rgba(55,157,245,.2);border-left:3px solid var(--blue);border-radius:0 11px 11px 0;background:rgba(16,44,75,.42);color:#bfd3e9}.pay{font-size:1.5rem;font-weight:900;letter-spacing:.5px;color:#fff;margin:8px 0}.contact-form{display:grid;gap:12px;max-width:650px;margin-top:26px}.contact-form textarea{resize:vertical;min-height:130px}.contact-form .btn{justify-self:start}.muted{color:var(--muted)}[hidden]{display:none!important}
+.site-footer{padding:36px 0;border-top:1px solid var(--line);text-align:center;color:#8497b0}.footer-brand{color:#fff;font-weight:900;letter-spacing:2px}.footer-links{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin:15px 0}.footer-links a{color:#b8c8dc;font-size:.88rem}.footer-credit{margin-top:13px;font-size:.82rem}.footer-credit strong{color:var(--cyan)}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s ease}.reveal.visible{opacity:1;transform:translateY(0)}
+@media(max-width:850px){.menu-toggle{display:inline-flex}nav{display:none;position:absolute;top:76px;left:0;right:0;padding:16px 22px 22px;background:rgba(7,11,22,.98);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0}nav.open{display:flex}nav a{padding:12px 0;border-bottom:1px solid rgba(145,180,220,.1)}.hero{min-height:570px}.hero:after{right:-25%;opacity:.7}}
+@media(max-width:560px){.container{width:min(var(--max),calc(100% - 32px))}.nav-wrap{min-height:68px}.brand{font-size:.92rem}.brand-mark{width:33px;height:33px}.hero{padding:76px 0 75px;min-height:540px}h1{font-size:clamp(2.8rem,14vw,4.4rem)}.hero-meta{gap:13px;margin-top:35px}.section{padding:65px 0}.card{padding:21px}.filters{display:grid;grid-template-columns:1fr}.filters select{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
 <body>
-<header><div class="nav"><a class="brand" href="#inicio">KY<span style="color:var(--blue)">T</span>EX <b>TECHNOLOGIES</b></a><nav aria-label="Navegação principal"><a href="#inicio">Início</a><a href="#sobre">Sobre</a><a href="#apps">Aplicações</a><a href="#projectos">Projectos</a><a href="#noticias">Novidades</a><a href="#doacoes">Doações</a><a href="#contacto">Contacto</a></nav></div></header>
+<header class="site-header"><div class="container nav-wrap">
+<a class="brand" href="#inicio" aria-label="KYTEX TECHNOLOGIES - Início"><span class="brand-mark">K</span><span>KYTEX<small>TECHNOLOGIES</small></span></a>
+<button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mainNav">Menu ☰</button>
+<nav id="mainNav" aria-label="Navegação principal"><a href="#inicio">Início</a><a href="#sobre">Sobre</a><a href="#apps">Aplicações</a><a href="#projectos">Projectos</a><a href="#noticias">Novidades</a><a href="#doacoes">Doações</a><a href="#contacto">Contacto</a></nav>
+</div></header>
 <main>
-<div class="wrap"><section class="hero" id="inicio" style="border:0"><div class="eyebrow">Technology • Creativity • Future</div><h1>INNOVATION<br><span>BEYOND LIMITS.</span></h1><p>A KYTEX TECHNOLOGIES é uma iniciativa digital focada em tecnologia, aplicações e soluções criativas. Descubra os nossos projectos e acompanhe as novidades.</p><div class="actions"><a class="btn" href="#apps">Explorar aplicações</a><a class="btn secondary" href="#sobre">Conhecer a KYTEX</a></div></section></div>
-<section id="sobre"><div class="wrap"><div class="section-head"><div class="eyebrow">Quem somos</div><h2>Sobre a KYTEX</h2><p>Ideias transformadas em experiências digitais.</p></div><div class="grid"><article class="card"><div class="tag">MISSÃO</div><h3>Criar com propósito</h3><p>Desenvolver e partilhar projectos digitais úteis, acessíveis e simples de utilizar.</p></article><article class="card"><div class="tag">VISÃO</div><h3>Olhar para o futuro</h3><p>Explorar novas possibilidades tecnológicas e construir soluções cada vez melhores.</p></article><article class="card"><div class="tag">VALORES</div><h3>Inovação e confiança</h3><p>Valorizar criatividade, transparência, segurança e melhoria contínua.</p></article></div></div></section>
-<section id="apps"><div class="wrap"><div class="section-head"><div class="eyebrow">Biblioteca digital</div><h2>Aplicações</h2><p>Conheça as aplicações e ferramentas da KYTEX. Novos lançamentos serão publicados aqui.</p></div><div class="filters"><input id="appSearch" type="search" placeholder="Pesquisar aplicação..." aria-label="Pesquisar aplicação"><select id="appType" aria-label="Filtrar aplicações"><option value="all">Todas</option><option value="free">Gratuitas</option><option value="premium">Premium</option></select></div><div class="grid" id="appGrid"><p class="muted" id="appsLoading">A carregar aplicações...</p></div><p id="noApps" class="muted" hidden>Não foram encontradas aplicações com esse filtro.</p><p class="notice" style="margin-top:20px">Atenção: descarregue apenas ficheiros publicados oficialmente nesta página. Neste momento, ainda não há APKs disponíveis para download.</p></div></section>
-<section id="projectos"><div class="wrap"><div class="section-head"><div class="eyebrow">O que estamos a construir</div><h2>Projectos</h2></div><div class="grid"><article class="card"><div class="tag">ANDROID</div><h3>SHIELD VPN</h3><p>Iniciativa de aplicação móvel em desenvolvimento.</p></article><article class="card"><div class="tag">DIGITAL</div><h3>Plataforma KYTEX</h3><p>Um espaço para apresentar aplicações, novidades e recursos tecnológicos.</p></article><article class="card"><div class="tag">FUTURO</div><h3>Novas ideias</h3><p>Mais projectos serão anunciados à medida que avançarem.</p></article></div></div></section>
-<section id="noticias"><div class="wrap"><div class="section-head"><div class="eyebrow">Actualizações</div><h2>Novidades e anúncios</h2><p>As notícias oficiais da KYTEX TECHNOLOGIES serão publicadas aqui.</p></div><div class="grid" id="announcementGrid"><article class="card"><p class="muted">A carregar novidades...</p></article></div></div></section>
-<section id="doacoes"><div class="wrap"><div class="section-head"><div class="eyebrow">Apoie a iniciativa</div><h2>Doações</h2><p>O apoio voluntário ajuda a desenvolver ideias e projectos da KYTEX TECHNOLOGIES.</p></div><div class="grid"><article class="card"><div class="tag">M-PESA</div><div class="pay">859 139 609</div><p>Confirme o nome do destinatário na aplicação antes de enviar.</p></article><article class="card"><div class="tag">E-MOLA</div><div class="pay">872 776 093</div><p>Confirme o nome do destinatário na aplicação antes de enviar.</p></article></div><p class="notice" style="margin-top:18px">As doações são voluntárias. Não partilhe PIN, palavra-passe ou código OTP. Guarde o comprovativo e contacte-nos se precisar de confirmar uma contribuição. Não existe ainda pagamento automático no site.</p></div></section>
-<section id="contacto"><div class="wrap"><div class="section-head"><div class="eyebrow">Fale connosco</div><h2>Contacto</h2><p>Para dúvidas, sugestões ou informações sobre os projectos.</p></div><div class="grid"><article class="card"><h3>Email</h3><p><a href="mailto:vernitolyrics@gmail.com">vernitolyrics@gmail.com</a></p></article><article class="card"><h3>WhatsApp / chamadas</h3><p><a href="https://wa.me/258872776093" target="_blank" rel="noopener">+258 872 776 093</a></p></article></div><form class="contact-form" style="margin-top:24px" id="contactForm"><input id="senderName" required placeholder="O teu nome"><input id="senderEmail" type="email" required placeholder="O teu email"><textarea id="senderMessage" rows="5" required placeholder="Escreve a tua mensagem"></textarea><button class="btn" type="submit">Preparar email</button><p class="muted">O botão abre o teu programa de email; não envia dados automaticamente.</p></form></div></section>
+<section class="container hero" id="inicio"><div class="hero-content">
+<div class="eyebrow">Technology · Creativity · Future</div>
+<h1>INNOVATION<br><span>BEYOND LIMITS.</span></h1>
+<p class="hero-copy">Ideias que ganham vida através da tecnologia. Descubra aplicações, projectos digitais e novas soluções criadas pela KYTEX TECHNOLOGIES.</p>
+<div class="hero-actions"><a class="btn" href="#apps">Explorar aplicações <span aria-hidden="true">↗</span></a><a class="btn btn-outline" href="#sobre">Conhecer a KYTEX</a></div>
+<div class="hero-meta"><span><strong>01</strong> · Inovação</span><span><strong>02</strong> · Tecnologia</span><span><strong>03</strong> · Criatividade</span></div>
+</div></section>
+<section class="section" id="sobre"><div class="container"><div class="section-heading reveal"><div class="eyebrow">Quem somos</div><h2>Construímos o próximo.</h2><p>A KYTEX TECHNOLOGIES é uma iniciativa digital focada em desenvolver e partilhar experiências tecnológicas úteis, acessíveis e criativas.</p></div><div class="grid">
+<article class="card reveal"><div class="icon-box">↗</div><div class="tag">MISSÃO</div><h3>Criar com propósito</h3><p>Transformar ideias em projectos digitais simples, úteis e acessíveis.</p></article>
+<article class="card reveal"><div class="icon-box">◎</div><div class="tag">VISÃO</div><h3>Olhar para o futuro</h3><p>Explorar novas possibilidades e evoluir com cada projecto.</p></article>
+<article class="card reveal"><div class="icon-box">◇</div><div class="tag">VALORES</div><h3>Inovação e confiança</h3><p>Valorizar criatividade, transparência, segurança e melhoria contínua.</p></article>
+</div></div></section>
+<section class="section" id="apps"><div class="container"><div class="section-heading reveal"><div class="eyebrow">Biblioteca digital</div><h2>As ferramentas certas.</h2><p>Encontre aplicações e ferramentas publicadas oficialmente pela KYTEX.</p></div>
+<div class="filters reveal"><input id="appSearch" type="search" placeholder="Pesquisar aplicação..." aria-label="Pesquisar aplicação"><select id="appType" aria-label="Filtrar aplicações"><option value="all">Todas as aplicações</option><option value="free">Gratuitas</option><option value="premium">Premium</option></select></div>
+<div class="grid" id="appGrid"><p class="muted" id="appsLoading">A carregar aplicações...</p></div><p id="noApps" class="muted" hidden>Não foram encontradas aplicações com esse filtro.</p>
+<p class="notice">Por segurança, descarregue apenas ficheiros publicados nesta página. Se ainda não houver aplicações disponíveis, volte mais tarde para acompanhar os lançamentos.</p>
+</div></section>
+<section class="section" id="projectos"><div class="container"><div class="section-heading reveal"><div class="eyebrow">O que estamos a construir</div><h2>Projectos em evolução.</h2><p>Ideias e experiências que fazem parte do universo KYTEX.</p></div><div class="grid">
+<article class="card reveal"><div class="icon-box">⌁</div><div class="tag">ANDROID</div><h3>SHIELD VPN</h3><p>Projecto de aplicação móvel em desenvolvimento.</p></article>
+<article class="card reveal"><div class="icon-box">▦</div><div class="tag">DIGITAL</div><h3>Plataforma KYTEX</h3><p>Um espaço para aplicações, novidades e recursos tecnológicos.</p></article>
+<article class="card reveal"><div class="icon-box">✳</div><div class="tag">FUTURO</div><h3>Novas ideias</h3><p>Novos projectos serão apresentados à medida que avançarem.</p></article>
+</div></div></section>
+<section class="section" id="noticias"><div class="container"><div class="section-heading reveal"><div class="eyebrow">Actualizações</div><h2>Novidades KYTEX.</h2><p>Acompanhe anúncios e actualizações oficiais.</p></div><div class="grid" id="announcementGrid"><article class="card"><p class="muted">A carregar novidades...</p></article></div></div></section>
+<section class="section" id="doacoes"><div class="container"><div class="section-heading reveal"><div class="eyebrow">Apoie a iniciativa</div><h2>Ajude ideias a crescer.</h2><p>O apoio voluntário contribui para o desenvolvimento dos projectos da KYTEX TECHNOLOGIES.</p></div><div class="grid">
+<article class="card reveal"><div class="tag">M-PESA</div><div class="pay">859 139 609</div><p>Confirme o nome do destinatário na aplicação antes de enviar.</p></article>
+<article class="card reveal"><div class="tag">E-MOLA</div><div class="pay">872 776 093</div><p>Confirme o nome do destinatário na aplicação antes de enviar.</p></article>
+</div><p class="notice">As doações são voluntárias. Não partilhe PIN, palavra-passe ou código OTP. Guarde o comprovativo e contacte-nos se precisar de confirmar uma contribuição. O site não processa pagamentos automaticamente.</p></div></section>
+<section class="section" id="contacto"><div class="container"><div class="section-heading reveal"><div class="eyebrow">Fale connosco</div><h2>Vamos conversar.</h2><p>Envie dúvidas, sugestões ou questões sobre os nossos projectos.</p></div><div class="grid">
+<article class="card reveal"><div class="tag">EMAIL</div><h3>Contacto oficial</h3><p><a href="mailto:vernitolyrics@gmail.com">vernitolyrics@gmail.com</a></p></article>
+<article class="card reveal"><div class="tag">WHATSAPP</div><h3>Fale directamente</h3><p><a href="https://wa.me/258872776093" target="_blank" rel="noopener">+258 872 776 093</a></p></article>
+</div>
+<form class="contact-form reveal" id="contactForm"><input id="senderName" required maxlength="100" placeholder="O teu nome"><input id="senderEmail" type="email" required maxlength="160" placeholder="O teu email"><textarea id="senderMessage" rows="5" required maxlength="3000" placeholder="Escreve a tua mensagem"></textarea><button class="btn" type="submit">Preparar email ↗</button><p class="muted">O botão abre o teu programa de email; não envia dados automaticamente.</p></form>
+</div></section>
 </main>
-<footer><div><strong style="color:white;letter-spacing:2px">KYTEX TECHNOLOGIES</strong><div>INNOVATION BEYOND LIMITS</div><div class="links"><a href="privacy.html">Privacidade</a><a href="terms.html">Termos de utilização</a><a href="mailto:vernitolyrics@gmail.com">Contacto</a><a href="admin.html">Administração</a></div><small>© <span id="year"></span> KYTEX TECHNOLOGIES. Todos os direitos reservados.</small><div style="margin-top:12px;font-size:.82rem;color:#9aabc0">Criado por <strong style="color:#64d8ff">Vernito Junior (Kiyotaka)</strong></div></div></footer>
+<footer class="site-footer"><div class="container"><div class="footer-brand">KYTEX TECHNOLOGIES</div><div>INNOVATION BEYOND LIMITS</div><div class="footer-links"><a href="privacy.html">Privacidade</a><a href="terms.html">Termos de utilização</a><a href="mailto:vernitolyrics@gmail.com">Contacto</a><a href="admin.html">Administração</a></div><small>© <span id="year"></span> KYTEX TECHNOLOGIES. Todos os direitos reservados.</small><div class="footer-credit">Criado por <strong>Vernito Junior (Kiyotaka)</strong></div></div></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 document.getElementById('year').textContent=new Date().getFullYear();
@@ -30,30 +70,33 @@ const SUPABASE_KEY='sb_publishable_khP-NAwVpLowJmTDkvLeFw_2NVPZPNl';
 const kytexDb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const appGrid=document.getElementById('appGrid'),newsGrid=document.getElementById('announcementGrid');
 const search=document.getElementById('appSearch'),type=document.getElementById('appType');
-let publicApps=[];
+const menuToggle=document.getElementById('menuToggle'),mainNav=document.getElementById('mainNav');
+menuToggle.addEventListener('click',()=>{const open=mainNav.classList.toggle('open');menuToggle.setAttribute('aria-expanded',String(open));menuToggle.textContent=open?'Fechar ×':'Menu ☰'});
+mainNav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{mainNav.classList.remove('open');menuToggle.setAttribute('aria-expanded','false');menuToggle.textContent='Menu ☰'}));
+const revealObserver='IntersectionObserver' in window?new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');revealObserver.unobserve(entry.target)}}),{threshold:.08}):null;
+function observeReveals(root=document){root.querySelectorAll('.reveal:not(.visible)').forEach(el=>{if(revealObserver)revealObserver.observe(el);else el.classList.add('visible')})}
+observeReveals();
 function applyFilters(){
  const q=search.value.toLowerCase().trim(),t=type.value;let count=0;
- [...appGrid.querySelectorAll('.app')].forEach(card=>{
-  const ok=card.dataset.name.includes(q)&&(t==='all'||card.dataset.type===t);card.hidden=!ok;if(ok)count++;
- });
+ [...appGrid.querySelectorAll('.app')].forEach(card=>{const ok=card.dataset.name.includes(q)&&(t==='all'||card.dataset.type===t);card.hidden=!ok;if(ok)count++});
  document.getElementById('noApps').hidden=count!==0;
 }
 function renderApps(rows){
- publicApps=rows;appGrid.replaceChildren();
+ appGrid.replaceChildren();
  if(!rows.length){const p=document.createElement('p');p.className='muted';p.textContent='Ainda não há aplicações disponíveis. Volta em breve.';appGrid.append(p);document.getElementById('noApps').hidden=true;return}
  rows.forEach(app=>{
-  const card=document.createElement('article');card.className='card app';
-  const price=(app.price||'Grátis').trim();const premium=price.toLowerCase()!=='grátis'&&price.toLowerCase()!=='gratis'&&price.toLowerCase()!=='free';
+  const card=document.createElement('article');card.className='card app reveal';
+  const price=(app.price||'Grátis').trim();const premium=!['grátis','gratis','free'].includes(price.toLowerCase());
   card.dataset.name=(app.name||'').toLowerCase();card.dataset.type=premium?'premium':'free';
   const tag=document.createElement('div');tag.className='tag';tag.textContent=(premium?'PREMIUM':'GRATUITA')+(app.version?' • V'+app.version:'');
   const title=document.createElement('h3');title.textContent=app.name;
   const desc=document.createElement('p');desc.textContent=app.description||'Aplicação publicada pela KYTEX TECHNOLOGIES.';
-  const priceLine=document.createElement('p');priceLine.className='muted';priceLine.textContent=premium?'Preço: '+price:'Download gratuito';
+  const priceLine=document.createElement('p');priceLine.className='muted';priceLine.style.marginTop='10px';priceLine.textContent=premium?'Preço: '+price:'Download gratuito';
   card.append(tag,title,desc,priceLine);
   if(app.file_url){const link=document.createElement('a');link.className='btn';link.href=app.file_url;link.target='_blank';link.rel='noopener';link.textContent='Descarregar APK';link.style.marginTop='16px';card.append(link)}
   appGrid.append(card);
  });
- applyFilters();
+ observeReveals();applyFilters();
 }
 async function loadPublicApps(){
  const result=await kytexDb.from('products').select('name,description,version,price,file_url,created_at').eq('published',true).order('created_at',{ascending:false});
@@ -64,7 +107,8 @@ async function loadPublicNews(){
  const result=await kytexDb.from('announcements').select('title,body,created_at').eq('published',true).order('created_at',{ascending:false});
  newsGrid.replaceChildren();
  if(result.error||!result.data||!result.data.length){const card=document.createElement('article');card.className='card';const p=document.createElement('p');p.className='muted';p.textContent='Ainda não há novidades publicadas. Volta em breve.';card.append(p);newsGrid.append(card);return}
- result.data.forEach(entry=>{const card=document.createElement('article');card.className='card';const tag=document.createElement('div');tag.className='tag';tag.textContent='NOVIDADE KYTEX';const title=document.createElement('h3');title.textContent=entry.title;const body=document.createElement('p');body.textContent=entry.body;card.append(tag,title,body);newsGrid.append(card)});
+ result.data.forEach(entry=>{const card=document.createElement('article');card.className='card reveal';const tag=document.createElement('div');tag.className='tag';tag.textContent='NOVIDADE KYTEX';const title=document.createElement('h3');title.textContent=entry.title;const body=document.createElement('p');body.textContent=entry.body;card.append(tag,title,body);newsGrid.append(card)});
+ observeReveals();
 }
 search.addEventListener('input',applyFilters);type.addEventListener('change',applyFilters);
 document.getElementById('contactForm').addEventListener('submit',e=>{
@@ -72,16 +116,15 @@ document.getElementById('contactForm').addEventListener('submit',e=>{
  location.href='mailto:vernitolyrics@gmail.com?subject='+encodeURIComponent('Contacto pelo site KYTEX - '+n)+'&body='+encodeURIComponent('Nome: '+n+'\nEmail: '+em+'\n\n'+m);
 });
 loadPublicApps();loadPublicNews();
- // Regista uma visita por navegador, por dia (sem recolher dados pessoais).
- (async()=>{
-  try{
-   const {createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
-   const db=createClient(SUPABASE_URL,SUPABASE_KEY);
-   let visitorId=localStorage.getItem('kytex_visitor_id');
-   if(!visitorId){visitorId=crypto.randomUUID();localStorage.setItem('kytex_visitor_id',visitorId);}
-   const day=new Date().toISOString().slice(0,10);
-   await db.from('site_visits').upsert({visitor_id:visitorId,visit_day:day,page_path:location.pathname},{onConflict:'visitor_id,visit_day',ignoreDuplicates:true});
-  }catch(error){console.info('Contagem de visitas indisponível:',error);}
- })();
-
-</script></body></html>
+// Regista uma visita por navegador, por dia, sem recolher dados pessoais.
+(async()=>{try{
+ const {createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
+ const db=createClient(SUPABASE_URL,SUPABASE_KEY);
+ let visitorId=localStorage.getItem('kytex_visitor_id');
+ if(!visitorId){visitorId=crypto.randomUUID();localStorage.setItem('kytex_visitor_id',visitorId)}
+ const day=new Date().toISOString().slice(0,10);
+ await db.from('site_visits').upsert({visitor_id:visitorId,visit_day:day,page_path:location.pathname},{onConflict:'visitor_id,visit_day',ignoreDuplicates:true});
+}catch(error){console.info('Contagem de visitas indisponível:',error)} })();
+</script>
+</body>
+</html>
