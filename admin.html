@@ -13,6 +13,46 @@
 #login form{display:block;visibility:visible}
 #login input{display:block;visibility:visible;min-height:44px}
 #login button{display:inline-block;visibility:visible}
+
+/* KYTEX 2.0 — interface administrativa */
+:root{--bg:#050914;--panel:#0d1728;--line:rgba(130,177,225,.16);--blue:#319cff;--cyan:#55e0ff;--text:#eff7ff;--muted:#93a9c4}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{min-height:100vh;background:radial-gradient(ellipse at 12% -8%,rgba(25,119,220,.22),transparent 36%),radial-gradient(ellipse at 92% 8%,rgba(0,208,255,.12),transparent 30%),#050914;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.01em}
+.wrap{width:min(100% - 34px,1120px);margin:28px auto 64px}
+header.top{padding:18px 20px;border:1px solid var(--line);border-radius:20px;background:rgba(10,20,36,.78);backdrop-filter:blur(18px);box-shadow:0 18px 55px rgba(0,0,0,.18)}
+.brand{font-size:18px;letter-spacing:2.8px}.brand span{background:linear-gradient(90deg,#3aa2ff,#62e5ff);background-clip:text;-webkit-background-clip:text;color:transparent}
+a{color:#69dfff;text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:clamp(25px,4vw,34px);letter-spacing:-.04em;line-height:1.15}h2{font-size:19px;letter-spacing:-.025em}
+.panel,.card{background:linear-gradient(145deg,rgba(17,31,52,.96),rgba(9,18,33,.96));border:1px solid var(--line);border-radius:19px;padding:clamp(18px,3vw,26px);box-shadow:0 18px 50px rgba(0,0,0,.2)}
+.card{margin-top:0;transition:transform .22s ease,border-color .22s ease}.card:hover{border-color:rgba(68,174,255,.38);transform:translateY(-2px)}
+#login,#passwordRecovery{max-width:520px;margin:clamp(34px,8vh,84px) auto;padding:clamp(22px,5vw,36px)}
+#login h1,#passwordRecovery h1{margin-top:0}
+label{font-size:13px;font-weight:700;letter-spacing:.035em;color:#c5d8ee}
+input,select,textarea{border:1px solid rgba(132,173,220,.2);border-radius:11px;background:rgba(4,12,25,.72);padding:13px 14px;outline:none;transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{border-color:#319cff;box-shadow:0 0 0 3px rgba(49,156,255,.14)}
+button,.btn{border-radius:11px;padding:12px 17px;background:linear-gradient(110deg,#238cf0,#45d5f4);box-shadow:0 7px 22px rgba(35,140,240,.18);transition:transform .18s,filter .18s,box-shadow .18s}
+button:hover,.btn:hover{filter:brightness(1.1);transform:translateY(-1px);box-shadow:0 10px 26px rgba(35,140,240,.25)}
+button:disabled{opacity:.55;cursor:wait;transform:none}
+button.secondary{background:rgba(24,42,66,.85);box-shadow:none;border:1px solid var(--line);color:#dcecff}
+button.danger{background:rgba(137,42,61,.25);border:1px solid rgba(255,104,127,.3);box-shadow:none;color:#ffb5c0}
+.grid{gap:16px;margin-top:18px}
+#dashboard>.top{align-items:center;margin:26px 0 16px}
+#dashboard>.top h1{margin:0}
+#dashboard>.grid:first-of-type .card{min-height:112px;display:flex;flex-direction:column;justify-content:center}
+#dashboard>.grid:first-of-type .card h2{font-size:30px;margin:7px 0 0}
+nav.top{gap:8px;flex-wrap:wrap}
+.status{border:1px solid rgba(69,174,255,.18);background:rgba(20,57,91,.35);border-radius:12px;padding:13px 15px}
+.warning{background:rgba(126,91,28,.15);border:1px solid rgba(232,174,72,.2);border-left:3px solid #e8ae48;border-radius:12px;color:#f1d9a8}
+.item{padding:17px 0;border-color:var(--line)}.item h3{font-size:16px}.item p{color:#afc0d5}
+.item button{margin-top:8px}
+#appsList,#newsList{margin-top:10px}
+#appSearch,#newsSearch{max-width:420px;margin:5px 0 10px}
+#appForm button,#newsForm button{width:100%;margin-top:16px}
+#loginForm button,#passwordRecoveryForm button{width:100%;margin-top:18px}
+#loginStatus,#recoveryStatus{font-size:14px}
+@media(max-width:600px){.wrap{width:min(100% - 22px,1120px);margin:12px auto 36px}header.top{padding:15px;border-radius:15px}.panel,.card{border-radius:15px;padding:17px}#dashboard>.top{align-items:flex-start}nav.top button{flex:1 1 42%;margin:0}.grid{grid-template-columns:1fr;gap:12px}#dashboard>.grid:first-of-type{grid-template-columns:repeat(2,minmax(0,1fr))}#dashboard>.grid:first-of-type .card{min-height:96px}#dashboard>.grid:first-of-type .card h2{font-size:25px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+
 </style>
 </head>
 <body><main class="wrap">
