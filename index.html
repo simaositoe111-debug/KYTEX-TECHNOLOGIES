@@ -121,7 +121,7 @@ loadPublicApps();loadPublicNews();
  const {createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
  const db=createClient(SUPABASE_URL,SUPABASE_KEY);
  let visitorId=localStorage.getItem('kytex_visitor_id');
- if(!visitorId){visitorId=crypto.randomUUID();localStorage.setItem('kytex_visitor_id',visitorId)}
+ if(!visitorId){visitorId=(window.crypto&&typeof window.crypto.randomUUID==='function')?window.crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==='x'?r:(r&3|8)).toString(16)});localStorage.setItem('kytex_visitor_id',visitorId)}
  const day=new Date().toISOString().slice(0,10);
  await db.from('site_visits').upsert({visitor_id:visitorId,visit_day:day,page_path:location.pathname},{onConflict:'visitor_id,visit_day',ignoreDuplicates:true});
 }catch(error){console.info('Contagem de visitas indisponível:',error)} })();
